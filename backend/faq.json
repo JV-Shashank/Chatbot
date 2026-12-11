@@ -1,0 +1,28 @@
+
+[
+  {
+    "question": "What is the purity of 24K gold?",
+    "keywords": ["24k", "purity", "pure gold"],
+    "answer": "24K gold is approximately 99.9% pure gold."
+  },
+  {
+    "question": "How many grams are there in 1 kilogram of gold?",
+    "keywords": ["kilogram", "kg", "grams", "1000 grams"],
+    "answer": "1 kilogram = 1,000 grams."
+  },
+  {
+    "question": "What is 22K gold?",
+    "keywords": ["22k", "22 karat", "22 carat"],
+    "answer": "22K gold contains 91.6% pure gold and 8.4% other metals."
+  },
+  {
+    "question": "If 1 gram of gold costs €100, what is the price of 10 grams?",
+    "keywords": ["10 grams", "10g", "100 euros", "calculation"],
+    "answer": "If 1 gram of gold costs €100, the price of 10 grams is €1,000."
+  },
+  {
+    "question": "What is the difference between 22K and 24K gold?",
+    "keywords": ["difference", "22k", "24k", "comparison"],
+    "answer": "24K gold is purer, while 22K gold is stronger and commonly used for jewellery."
+  }
+]
