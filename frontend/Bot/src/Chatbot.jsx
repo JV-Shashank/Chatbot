@@ -1,10 +1,21 @@
 
 import { useState } from "react";
+
+
 import "./Chatbot.css";
 
     function Chatbot() {
+
+
+    const [chat, setChat] = useState([
+        {
+            sender: "bot",
+            text: "Hey! 👋 Welcome to Gold Palace. How may I help you today?"
+        }
+    ]);
+
     const [message, setMessage] = useState("");
-    const [chat, setChat] = useState([]);
+    const [question, setQuestion] = useState("");
 
     // FAQ answers
     const faq = [
@@ -148,58 +159,56 @@ import "./Chatbot.css";
     // };
 
 
+
     const handleSend = async () => {
-    if (!message.trim()) return;
+        if (!message.trim()) return;
 
-    const userMessage = message.trim();
+        const userMessage = message.trim();
 
-    setChat((prev) => [
-        ...prev,
-        { text: userMessage, sender: "user" }
-    ]);
-
-    setMessage("");
-
-    try {
-        const response = await fetch("http://127.0.0.1:8000/chat", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            question: userMessage
-        })
-        });
-
-        if (!response.ok) {
-            const errorData = await response.text();
-
-            console.error("Backend error:", errorData);
-
-            throw new Error(
-                `Backend error ${response.status}: ${errorData}`
-            );
-        }
-
-        const data = await response.json();
-
+        // Add customer message to existing chat history
         setChat((prev) => [
-        ...prev,
-        { text: data.answer, sender: "bot" }
+            ...prev,
+            { text: userMessage, sender: "user" }
         ]);
 
-    } catch (error) {
-        console.error("Chatbot error:", error);
+        setMessage("");
 
-        setChat((prev) => [
-        ...prev,
-        {
-            text: "Sorry, something went wrong. Please try again.",
-            sender: "bot"
+        try {
+            const response = await fetch("http://127.0.0.1:8000/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    question: userMessage
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Backend request failed");
+            }
+
+            const data = await response.json();
+
+            // Append bot reply without removing previous messages
+            setChat((prev) => [
+                ...prev,
+                { text: data.answer, sender: "bot" }
+            ]);
+
+        } catch (error) {
+            console.error("Chatbot error:", error);
+
+            setChat((prev) => [
+                ...prev,
+                {
+                    text: "Sorry, something went wrong. Please try again.",
+                    sender: "bot"
+                }
+            ]);
         }
-        ]);
-    }
     };
+
 
 
     return (
@@ -211,12 +220,12 @@ import "./Chatbot.css";
         </div>
 
         <div className="chat-messages">
-            {chat.map((item, index) => (
+            {chat.map((msg, index) => (
             <div
                 key={index}
-                className={`message ${item.sender}`}
+                className={`message ${msg.sender === "bot" ? "bot-message" : "user-message"}`}
             >
-                {item.text}
+                {msg.text}
             </div>
             ))}
         </div>

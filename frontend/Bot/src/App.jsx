@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import "./App.css";
 import Chatbot from "./Chatbot";
 import Membership from "./Membership";
+import MensCollection from "./MensCollection";
+import WomensCollection from "./WomensCollection";
 
 const categories = [
   {
@@ -10,11 +12,11 @@ const categories = [
   },
   {
     name: "Gold",
-    image: "https://anjalijewellers.in/cdn/shop/files/Gold_jewelry_set_on_silk_202606081124.jpg?v=1781341766&width=1024",
+    image: "https://images.openai.com/static-rsc-4/hlu5oSLo7AHmdjGeVdlwYFF49M_mPBhR2uVOZ0zt5ulVLF4s8tVKqBPSa-EWnkCqcV2wAo6fHt1smrt9GUmxtQ7u1Y7W8_D0ZVK44VZ688_KVz5paEuJdyqbAqPtzM5QE3YWt5vqiKfzkghrecYAE2acgpdgCqgWe9DKobY2BbG44jGHMcHIOhsTGO81ejfY?purpose=fullsize",
   },
   {
     name: "Diamond",
-    image: "https://www.anjolee.com/Admin/UploadImages/LandingPageImages/thumb_rings_engagement_mobile.jpg",
+    image: "https://images.openai.com/static-rsc-4/RV0WsBNyov0acy6KynljVz8848HUiRFV8es1MITxN_wvdDTigsiPkAdycYESjOm9QhNw0puIGXX1VSm3K1sCW7KjNrHTaFEQqE_95bEJrrMK-wdIVZRaqSRdXDHWGtyiK1FJUFC4A5DKv3SkBDE-2AGtROpaqOT0HIT5s1lOaU8654OlvA_1Qn9waNhRKiEJ?purpose=fullsize",
   },
 ];
 
@@ -52,24 +54,33 @@ function App() {
     };
   }, []);
 
-  const params = new URLSearchParams(window.location.search);
-
-  if (window.location.pathname === "/membership") {
-    return <Membership type={params.get("type")} />;
-  }
-
-  if (currentPath === "/membership") {
     const params = new URLSearchParams(window.location.search);
-    const type = params.get("type");
 
-    if (type === "monthly") {
-      return <Membership type="monthly" />;
+    // Men's Collection
+    if (currentPath === "/mens-collection") {
+        return <MensCollection />;
     }
 
-    if (type === "premium") {
-      return <Membership type="premium" />;
+    // Women's Collection
+    if (currentPath === "/womens-collection") {
+        return <WomensCollection />;
     }
-  }
+
+    // Membership
+    if (currentPath === "/membership") {
+        const params = new URLSearchParams(window.location.search);
+        const type = params.get("type");
+
+        if (type === "monthly") {
+            return <Membership type="monthly" />;
+        }
+
+        if (type === "premium") {
+            return <Membership type="premium" />;
+        }
+
+        return <Membership type={type} />;
+    }
 
 
 
@@ -145,7 +156,15 @@ function App() {
             <div className="gender-overlay">
               <h2>MEN'S COLLECTION</h2>
               <p>Discover timeless elegance</p>
-              <a href="#locations">Explore Collection</a>
+              <button
+                className="membership-button"
+                onClick={() => {
+                  window.history.pushState({}, "", "/mens-collection");
+                  window.dispatchEvent(new PopStateEvent("popstate"));
+                }}
+              >
+                View More
+              </button>
             </div>
           </div>
 
@@ -157,7 +176,19 @@ function App() {
             <div className="gender-overlay">
               <h2>WOMEN'S COLLECTION</h2>
               <p>Elegance in every detail</p>
-              <a href="#locations">Explore Collection</a>
+
+              <p>Discover timeless elegance</p>
+
+              <button
+                className="membership-button"
+                onClick={() => {
+                  window.history.pushState({}, "", "/womens-collection");
+                  window.dispatchEvent(new PopStateEvent("popstate"));
+                }}
+              >
+                View More
+              </button>
+
             </div>
           </div>
         </div>
@@ -166,53 +197,83 @@ function App() {
       <section className="membership-section">
 
         <div className="membership-heading">
+          <span className="membership-subtitle">GOLD PALACE JEWELLERY</span>
           <h2>Gold Palace Membership</h2>
-          <p>Choose your membership and enjoy exclusive benefits.</p>
+          <p>
+            Choose your membership and enjoy exclusive benefits.
+          </p>
         </div>
 
         <div className="membership-container">
 
-          <div className="membership-card">
-            <h3>Gold Saver</h3>
-            <h2>Starts at €10</h2>
-            <p>Per Month</p>
+          {/* Gold Saver */}
+          <div className="membership-card saver-card">
 
-            <div className="membership-benefit">
-              50% OFF ON MAKING CHARGES
+            <div className="card-content">
+              <span className="card-icon">♛</span>
+              <h3>Gold Saver</h3>
+
+              <h2 className="membership-price">Starts at €10</h2>
+              <p className="membership-duration">Per Month</p>
+
+              <div className="membership-benefit">
+                50% OFF ON MAKING CHARGES
+              </div>
+
+              <button
+                className="membership-button"
+                onClick={() => {
+                  window.history.pushState(
+                    {},
+                    "",
+                    "/membership?type=monthly"
+                  );
+                  window.dispatchEvent(new PopStateEvent("popstate"));
+                }}
+              >
+                View More →
+              </button>
             </div>
 
-            <button
-              className="membership-button"
-              onClick={() => {
-                window.history.pushState({}, "", "/membership?type=monthly");
-                window.dispatchEvent(new PopStateEvent("popstate"));
-              }}
-            >
-              View More
-            </button>
           </div>
 
+          {/* Gold Premium */}
           <div className="membership-card premium-card">
-            <h3>Gold Premium</h3>
-            <h2>Starts at €50</h2>
-            <p>Per Month</p>
 
-            <div className="membership-benefit">
-              NO MAKING CHARGES
+            <div className="card-content">
+              <span className="card-icon">♢</span>
+              <h3>Gold Premium</h3>
+
+              <h2 className="membership-price">Starts at €50</h2>
+              <p className="membership-duration">Per Month</p>
+
+              <div className="membership-benefit">
+                NO MAKING CHARGES
+              </div>
+
+              <button
+                className="membership-button"
+                onClick={() => {
+                  window.history.pushState(
+                    {},
+                    "",
+                    "/membership?type=premium"
+                  );
+                  window.dispatchEvent(new PopStateEvent("popstate"));
+                }}
+              >
+                View More →
+              </button>
             </div>
 
-            <button
-              className="membership-button"
-              onClick={() => {
-                window.history.pushState({}, "", "/membership?type=premium");
-                window.dispatchEvent(new PopStateEvent("popstate"));
-              }}
-            >
-              View More
-            </button>
           </div>
 
         </div>
+
+        <p className="membership-note">
+          Experience exclusive jewellery privileges with Gold Palace.
+        </p>
+
       </section>
 
 

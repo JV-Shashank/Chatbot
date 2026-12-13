@@ -1,3 +1,4 @@
+
 from pathlib import Path
 from contextlib import asynccontextmanager
 
@@ -9,16 +10,14 @@ from rag import PDFRAG
 
 
 BASE_DIR = Path(__file__).resolve().parent
-
-# Change the PDF filename or location here
-PDF_PATH = BASE_DIR.parent /"About Gold Palace.pdf"
+DOCUMENTS_DIR = BASE_DIR / "documents"
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
     try:
-        app.state.rag = PDFRAG(PDF_PATH)
+        app.state.rag = PDFRAG(DOCUMENTS_DIR)
         app.state.rag_error = None
 
         print("Gold Palace chatbot is ready!")
@@ -38,7 +37,6 @@ app = FastAPI(
 )
 
 
-# React frontend connection
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -57,7 +55,6 @@ class ChatRequest(BaseModel):
 
 @app.get("/")
 def home():
-
     return {
         "message": "Gold Palace Gemini Chatbot is running!"
     }
@@ -65,7 +62,6 @@ def home():
 
 @app.get("/health")
 def health():
-
     return {
         "status": "healthy",
         "rag_loaded": app.state.rag is not None
@@ -90,7 +86,6 @@ def chat(request: ChatRequest):
         )
 
     try:
-
         result = app.state.rag.ask_question(question)
 
         return {
@@ -100,7 +95,6 @@ def chat(request: ChatRequest):
         }
 
     except Exception as error:
-
         print("Chat error:", error)
 
         raise HTTPException(

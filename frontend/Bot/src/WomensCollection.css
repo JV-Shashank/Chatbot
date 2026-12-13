@@ -1,0 +1,381 @@
+
+.women-website {
+    background: #080808;
+    color: #fff;
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+.women-website button {
+    font-family: inherit;
+}
+
+/* HERO */
+
+.women-hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2)),
+        url('https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg4MDQyMTItaW1hZ2Uta3d2eGg0NGwuanBn.jpg')
+        center/cover no-repeat;
+}
+
+.women-hero-content {
+    max-width: 650px;
+}
+
+.women-hero-content > p:first-child {
+    color: #d6ad60;
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.women-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(50px, 7vw, 85px);
+    line-height: 1.05;
+    margin: 25px 0;
+}
+
+.women-hero h1 span {
+    color: #d6ad60;
+}
+
+.women-hero h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #e7c98e;
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.women-description {
+    color: #ccc;
+    line-height: 2;
+    font-size: 14px;
+    max-width: 500px;
+}
+
+.women-hero button,
+.women-banner button {
+    background: #d6ad60;
+    color: #080808;
+    border: none;
+    padding: 17px 30px;
+    margin-top: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.women-hero button:hover,
+.women-banner button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* INTRO */
+
+.women-intro {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    padding: 90px 25px;
+}
+
+.women-intro > p:first-child {
+    color: #d6ad60;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.women-intro h2,
+.women-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    letter-spacing: 2px;
+    margin: 20px 0;
+}
+
+.women-line {
+    height: 2px;
+    width: 75px;
+    background: #d6ad60;
+    margin: 25px auto;
+}
+
+.women-intro > p:last-child {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* CATEGORY */
+
+.women-categories {
+    padding: 60px 7% 100px;
+}
+
+.women-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.women-heading > p {
+    color: #d6ad60;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.women-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.women-category-card {
+    height: 370px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #392e1e;
+    position: relative;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.women-category-card:hover {
+    transform: translateY(-7px);
+    border-color: #d6ad60;
+}
+
+.women-category-card > div {
+    position: absolute;
+    bottom: 30px;
+    left: 25px;
+}
+
+.women-category-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+}
+
+.women-category-card p {
+    color: #ccc;
+    font-size: 12px;
+    margin: 10px 0 18px;
+}
+
+.women-category-card span {
+    color: #d6ad60;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* PRODUCTS */
+
+.women-products-section {
+    background: #111;
+    padding: 90px 7%;
+}
+
+.women-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.women-filters button {
+    padding: 12px 25px;
+    background: transparent;
+    color: #ccc;
+    border: 1px solid #57452b;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.women-filters button.active,
+.women-filters button:hover {
+    background: #d6ad60;
+    color: #080808;
+    border-color: #d6ad60;
+}
+
+.women-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.women-product-card {
+    background: #1b1b1b;
+    border: 1px solid #302519;
+    transition: .3s;
+}
+
+.women-product-card:hover {
+    transform: translateY(-7px);
+    border-color: #d6ad60;
+}
+
+.women-product-image {
+    height: 270px;
+    overflow: hidden;
+    position: relative;
+}
+
+.women-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.women-product-card:hover img {
+    transform: scale(1.08);
+}
+
+.women-product-image span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #d6ad60;
+    color: #000;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.women-product-info {
+    padding: 20px;
+}
+
+.women-product-info > p {
+    color: #d6ad60;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.women-product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.women-product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.women-product-bottom strong {
+    color: #d6ad60;
+    font-size: 16px;
+}
+
+.women-product-bottom button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.women-product-bottom button:hover {
+    color: #d6ad60;
+}
+
+.women-empty {
+    text-align: center;
+    color: #aaa;
+    padding: 50px;
+}
+
+/* BANNER */
+
+.women-banner {
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.25)),
+    url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1800')
+    center/cover no-repeat;
+}
+
+.women-banner > div {
+    max-width: 600px;
+}
+
+.women-banner > div > p:first-child {
+    color: #d6ad60;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.women-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.women-banner div > p:last-of-type {
+    color: #ccc;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.women-about {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .women-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .women-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .women-hero {
+        min-height: 550px;
+        padding: 30px;
+    }
+
+    .women-category-grid,
+    .women-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .women-category-card {
+        height: 320px;
+    }
+
+    .women-intro h2,
+    .women-heading h2 {
+        font-size: 34px;
+    }
+
+    .women-banner h2 {
+        font-size: 36px;
+    }
+}

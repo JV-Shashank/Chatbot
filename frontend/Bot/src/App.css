@@ -38,6 +38,12 @@ a {
   align-items: center;
   background: #100e0b;
   border-bottom: 1px solid #49371f;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
 .logo {
@@ -793,164 +799,274 @@ footer > p {
 }
 
 /* Membership Section */
+
 .membership-section {
   background:
     linear-gradient(
-      135deg,
-      rgba(21, 21, 21, 0.88),
-      rgba(18, 18, 18, 0.88)
+      rgba(10, 8, 5, 0.88),
+      rgba(10, 8, 5, 0.92)
     ),
-    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScYvn74JhdVCGfkmX8ludyLjoLXkT4mz3anRPbAE83p8uKPzY1_Kyrp_s&s=10");
+    url("https://images.unsplash.com/photo-1617038220319-276d3cfab638");
 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 
-  padding: 70px 20px;
+  padding: 75px 20px;
   text-align: center;
+  color: white;
 }
 
-.membership-heading h2 {
-  color: #d4af37;
-  font-size: 34px;
-  margin-bottom: 15px;
-}
 
-.membership-heading p {
-  color: #ccc;
-  font-size: 16px;
+/* HEADING */
+
+.membership-heading {
   margin-bottom: 45px;
 }
 
-/* Membership Cards Container */
+.membership-subtitle {
+  color: #d4af37;
+  font-size: 13px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+.membership-heading h2 {
+  color: #e6c46a;
+  font-size: 38px;
+  margin: 15px 0;
+  font-family: Georgia, serif;
+}
+
+.membership-heading p {
+  color: #ddd;
+  font-size: 16px;
+}
+
+
+/* MEMBERSHIP CONTAINER */
+
 .membership-container {
   display: flex;
   justify-content: center;
   align-items: stretch;
-  gap: 30px;
+  gap: 35px;
   flex-wrap: wrap;
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: 1050px;
+  margin: auto;
 }
 
-/* Individual Membership Card */
+
+/* COMMON CARD DESIGN */
+
 .membership-card {
-  width: 320px;
-  padding: 35px 25px;
-  background: #1c1c1c;
-  border: 1px solid #b8942e;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  width: 340px;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid #d4af37;
+  border-radius: 0px;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
 }
+
+
+/* GOLD SAVER BACKGROUND */
+
+.saver-card {
+  background-image:
+    linear-gradient(
+      rgba(12, 8, 5, 0.55),
+      rgba(12, 8, 5, 0.82)
+    ),
+    url("https://images.unsplash.com/photo-1611652022419-a9419f74343d");
+
+}
+
+
+/* GOLD PREMIUM BACKGROUND */
+
+.premium-card {
+  background-image:
+    linear-gradient(
+      rgba(12, 8, 5, 0.55),
+      rgba(12, 8, 5, 0.82)
+    ),
+    url("https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f");
+
+  border: 2px solid #e6c45a;
+}
+
+
+/* CARD HOVER */
 
 .membership-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(60, 50, 20, 0.2);
+  transform: translateY(-10px);
+
+  box-shadow:
+    0 15px 40px rgba(212, 175, 55, 0.25);
 }
+
+
+/* CARD CONTENT */
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 35px 25px;
+}
+
+
+/* ICON */
+
+.card-icon {
+  display: block;
+  color: #e6c45a;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+
+/* CARD HEADING */
 
 .membership-card h3 {
-  color: #d4af37;
-  font-size: 23px;
-  margin-bottom: 20px;
+  color: #f5d76e;
+  font-size: 28px;
+  font-family: Georgia, serif;
+  margin-bottom: 25px;
 }
 
-/* Membership Price */
+
+/* PRICE */
+
 .membership-price {
-  color: #fff;
+  color: white;
   font-size: 34px;
-  margin-bottom: 15px;
+  margin-bottom: 8px;
 }
 
 .membership-duration {
-  color: #bbb;
-  font-size: 14px;
+  color: #ddd;
+  font-size: 15px;
   margin-bottom: 25px;
 }
 
-/* Membership Benefit */
+
+/* BENEFIT */
+
 .membership-benefit {
-  background: rgba(215, 198, 143, 0.12);
-  color: #e6c45a;
-  border: 1px solid #e8cf89;
-  padding: 15px 10px;
+  background: rgba(15, 12, 5, 0.65);
+  border: 1px solid #e6c45a;
+  color: #ffdf80;
+
+  padding: 14px 10px;
   border-radius: 8px;
-  font-size: 10px;
+
+  font-size: 13px;
   font-weight: bold;
-  margin-bottom: 20px;
-  margin-top: 20px;
+  letter-spacing: 0.5px;
+
+  margin: 25px 0;
 }
 
-.membership-description {
-  color: #ccc;
-  font-size: 14px;
-  line-height: 1.7;
-  min-height: 70px;
-  margin-bottom: 25px;
-}
 
-/* Join Button */
+/* BUTTON */
+
 .membership-button {
-  background: linear-gradient(135deg, #d4af37, #f5d76e);
-  color: #490e0e;
+  background: linear-gradient(
+    135deg,
+    #d4af37,
+    #ffe28a,
+    #c69b28
+  );
+
+  color: #241700;
   border: none;
-  padding: 8px 20px;
-  border-radius: 20px;
+
+  padding: 12px 32px;
+  border-radius: 30px;
+
   font-size: 15px;
   font-weight: bold;
+
   cursor: pointer;
-  transition: 0.3s ease;
+
+  transition: all 0.3s ease;
 }
 
 .membership-button:hover {
-  background: #f6d656;
-  transform: scale(1.05);
+  background: #fff0a8;
+  transform: scale(1.06);
+
+  box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
 }
 
-/* Premium Membership */
-.premium-card {
-  border: 2px solid #e6c45a;
-  background: linear-gradient(145deg, #242016, #171717);
-}
 
-.premium-card h3 {
-  color: #f5d76e;
-}
+/* MEMBERSHIP NOTE */
 
-.premium-card .membership-benefit {
-  background: rgba(212, 175, 55, 0.2);
-  color: #ffe28a;
-}
-
-/* Membership Note */
 .membership-note {
-  color: #999;
-  font-size: 12px;
-  margin-top: 35px;
-  line-height: 1.6;
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 40px;
 }
 
-/* Responsive Design */
+
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 768px) {
+
   .membership-section {
-    padding: 45px 15px;
+    padding: 50px 15px;
   }
 
   .membership-heading h2 {
-    font-size: 27px;
+    font-size: 29px;
   }
 
   .membership-container {
     flex-direction: column;
     align-items: center;
+    gap: 25px;
   }
 
   .membership-card {
     width: 100%;
-    max-width: 350px;
-    box-sizing: border-box;
+    max-width: 370px;
+    min-height: 410px;
   }
+
 }
+
+@media (max-width: 400px) {
+
+  .membership-heading h2 {
+    font-size: 25px;
+  }
+
+  .membership-card h3 {
+    font-size: 24px;
+  }
+
+  .membership-price {
+    font-size: 29px;
+  }
+
+}
+
+
+
 
 
 

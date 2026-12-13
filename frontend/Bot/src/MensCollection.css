@@ -1,0 +1,372 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+.mens-page {
+    background: #101010;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    width: 100%;
+}
+
+.mens-page * {
+    box-sizing: border-box;
+}
+
+.mens-page button,
+.mens-page a {
+    font: inherit;
+}
+
+/* HERO */
+
+.mens-hero {
+    min-height: 570px;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.18)),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRbRzGbH9A0US6SpBfdByRodPxsodu6QwQ-i3C6jw8CudG7LortBdVYq8&s=10");
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+}
+
+.mens-hero-content {
+    max-width: 600px;
+}
+
+.mens-subtitle,
+.mens-heading span {
+    color: #d4af37;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.mens-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1;
+    margin: 24px 0;
+    letter-spacing: 2px;
+}
+
+.mens-hero h1 span {
+    color: #d4af37;
+}
+
+.mens-hero-content > p:not(.mens-subtitle) {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 420px;
+    margin-bottom: 32px;
+}
+
+.mens-btn {
+    display: inline-block;
+    background: #d4af37;
+    color: #111;
+    padding: 15px 26px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.mens-btn:hover {
+    background: #f0d47c;
+}
+
+/* SECTION HEADINGS */
+
+.mens-heading {
+    text-align: center;
+    padding: 65px 15px 40px;
+}
+
+.mens-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 48px);
+    color: #e6cc83;
+    margin: 14px 0;
+}
+
+.mens-heading p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* CATEGORIES */
+
+.mens-categories {
+    padding: 0 7% 75px;
+}
+
+.mens-category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.mens-category-card {
+    min-height: 320px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #55451e;
+    color: white;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: left;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.mens-category-card:hover {
+    transform: translateY(-7px);
+    border-color: #d4af37;
+}
+
+.mens-category-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+}
+
+.mens-category-card span {
+    color: #e5c46b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.mens-category-card p {
+    font-size: 10px;
+    color: #ccc;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* PRODUCTS */
+
+.mens-products {
+    background: #171717;
+    padding: 0 7% 80px;
+}
+
+.mens-filter,
+.mens-category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.mens-filter {
+    margin-bottom: 25px;
+}
+
+.mens-filter button {
+    background: transparent;
+    border: 1px solid #806b30;
+    color: white;
+    padding: 11px 28px;
+    cursor: pointer;
+}
+
+.mens-filter button.active,
+.mens-filter button:hover {
+    background: #d4af37;
+    color: #111;
+}
+
+.mens-category-filter {
+    margin-bottom: 35px;
+}
+
+.mens-category-filter button {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.mens-category-filter button.active,
+.mens-category-filter button:hover {
+    color: #e4c36b;
+    border-bottom: 1px solid #d4af37;
+}
+
+/* PRODUCT GRID */
+
+.mens-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.mens-product-card {
+    background: #202020;
+    border: 1px solid #333;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.mens-product-card:hover {
+    transform: translateY(-6px);
+    border-color: #b18b2d;
+}
+
+.mens-product-image {
+    height: 260px;
+    position: relative;
+    overflow: hidden;
+}
+
+.mens-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.mens-product-card:hover img {
+    transform: scale(1.07);
+}
+
+.mens-product-image span {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #d4af37;
+    color: #111;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.mens-product-info {
+    padding: 20px;
+}
+
+.mens-product-info small {
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.mens-product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.mens-german {
+    color: #d4af37;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.mens-product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.mens-product-bottom strong {
+    color: #e4c36b;
+    font-size: 17px;
+}
+
+.mens-product-bottom button {
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 9px 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.mens-product-bottom button:hover {
+    background: #d4af37;
+    color: #111;
+}
+
+.mens-cart,
+.mens-empty {
+    text-align: center;
+    color: #d4af37;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .mens-category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mens-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .mens-hero {
+        min-height: 480px;
+        padding: 55px 7%;
+    }
+
+    .mens-categories,
+    .mens-products {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .mens-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mens-category-card {
+        min-height: 220px;
+        padding: 14px;
+    }
+
+    .mens-category-card h3 {
+        font-size: 23px;
+    }
+
+    .mens-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mens-product-image {
+        height: 300px;
+    }
+}
+
+
+
+.back-home-btn {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  z-index: 1000;
+  background: #171717;
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.back-home-btn:hover {
+  background: #d4af37;
+  color: #171717;
+}
